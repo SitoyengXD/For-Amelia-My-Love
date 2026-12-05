@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Amelia My Love - Special Gift</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter untuk keypad & UI, Alex Brush + Great Vibes + Caveat untuk tulisan tangan romantis -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Inter', sans-serif;
+      background-color: #f9e8e6;
+    }
+
+    /* Kunci scroll sementara saat fokus pada kartu surat cinta yang sedang diketik */
+    body.scroll-locked {
+      overflow: hidden !important;
+      touch-action: none;
+    }
+
+    /* Gaya Tombol Keypad Bulat Sesuai Foto 1 */
+    .pin-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      background-color: #FAF6F2;
+      color: #3D2B2E;
+      font-size: 1.25rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(138, 92, 98, 0.11), 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .pin-btn:hover {
+      background-color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(138, 92, 98, 0.16);
+    }
+
+    .pin-btn:active {
+      transform: scale(0.91);
+      box-shadow: 0 2px 8px rgba(138, 92, 98, 0.12);
+    }
+
+    .pin-btn-action {
+      background-color: #F0D5D5;
+      color: #BE344B;
+      border: 1px solid rgba(240, 213, 213, 0.9);
+    }
+
+    .pin-btn-action:hover {
+      background-color: #EBC8C8;
+    }
+
+    /* Animasi Getar saat PIN Salah */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    /* Denyut lembut hati di layar PIN */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .heart-pulse {
+      animation: heartbeat 2.4s infinite ease-in-out;
+      filter: drop-shadow(0 8px 14px rgba(190, 52, 75, 0.25));
+    }
+
+    /* Kartu Polaroid di Latar Belakang Merah Marun (Foto 4 & 5) */
+    .polaroid-card {
+      position: absolute;
+      background: rgba(245, 232, 230, 0.56);
+      backdrop-filter: blur(2px);
+      padding: 8px 8px 26px 8px;
+      border-radius: 4px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+    }
+
+    .polaroid-card:hover {
+      transform: scale(1.08) rotate(0deg) !important;
+      z-index: 30 !important;
+      background: rgba(250, 240, 238, 0.85);
+    }
+
+    .polaroid-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+      filter: contrast(1.03) saturate(0.95);
+      display: block;
+    }
+
+    /* Tipografi Tulisan Sambung Tengah (Seperti Foto 5) */
+    .script-message {
+      font-family: 'Alex Brush', 'Great Vibes', cursive;
+      color: #FFFFFF;
+      text-shadow: 0 4px 24px rgba(25, 0, 0, 0.78), 0 1px 4px rgba(0, 0, 0, 0.6);
+      line-height: 1.15;
+    }
+
+    /* Kartu Surat Cinta Scroll Bawah (Sesuai Referensi Gambar) */
+    .letter-section {
+      min-height: 100vh;
+      width: 100%;
+      background: radial-gradient(circle at 50% 25%, #6B0E0E 0%, #4A0707 58%, #2E0303 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1.25rem;
+      position: relative;
+      z-index: 15;
+    }
+
+    .letter-card {
+      width: 100%;
+      max-width: 780px;
+      border-radius: 16px;
+      padding: 2.5rem 1.75rem;
+      background: rgba(68, 6, 6, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 224, 224, 0.14);
+      box-shadow: 0 24px 60px rgba(18, 1, 1, 0.65), inset 0 1px 0 rgba(255, 235, 235, 0.12);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+
+    @media (min-width: 640px) {
+      .letter-card {
+        padding: 3.25rem 3.5rem;
+      }
+    }
+
+    .letter-card.is-focused {
+      transform: scale(1.015);
+      border-color: rgba(255, 228, 228, 0.28);
+      box-shadow: 0 28px 72px rgba(12, 0, 0, 0.78), 0 0 40px rgba(190, 52, 75, 0.16);
+    }
+
+    .letter-greeting {
+      font-family: 'Caveat', cursive;
+      font-weight: 600;
+      color: #FFF4F2;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .letter-body {
+      font-family: 'Caveat', cursive;
+      font-weight: 500;
+      color: #FBE9E6;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .typing-cursor::after {
+      content: '|';
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.65em;
+      margin-left: 4px;
+      animation: blinkCaret 0.8s infinite;
+    }
+
+    .letter-cursor::after {
+      content: '|';
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.72em;
+      color: #FFD6D6;
+      margin-left: 3px;
+      animation: blinkCaret 0.85s infinite;
+    }
+
+    .typing-done::after,
+    .letter-done::after {
+      display: none;
+    }
+
+
+    .letter-signoff {
+      font-family: 'Caveat', cursive;
+      font-weight: 500;
+      color: #FBE9E6;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      line-height: 1.5;
+      white-space: pre-line;
+      margin-top: 1.5rem;
+    }
+
+    .keep-scrolling-hint {
+      margin-top: 1.25rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: rgba(245, 214, 214, 0.65);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.6s ease, transform 0.6s ease, color 0.25s ease;
+      pointer-events: none;
+    }
+
+    .keep-scrolling-hint.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .keep-scrolling-hint.is-visible:hover {
+      color: #FFFFFF;
+    }
+
+    /* Bagian "Our Top Songs" sesuai referensi foto kedua */
+    .songs-section {
+      min-height: 100vh;
+      width: 100%;
+      background: radial-gradient(circle at 50% 18%, #650B0B 0%, #450606 58%, #280202 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1.5rem 5.5rem;
+      position: relative;
+      z-index: 15;
+    }
+
+    .songs-title {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-style: italic;
+      font-weight: 700;
+      color: #FFF8F6;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      letter-spacing: 0.01em;
+    }
+
+    .songs-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      color: rgba(247, 223, 223, 0.72);
+      text-transform: uppercase;
+      margin-top: 0.65rem;
+    }
+
+    .song-card-frame {
+      background: rgba(96, 18, 18, 0.55);
+      border: 1px solid rgba(255, 224, 224, 0.14);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 18px 40px rgba(14, 1, 1, 0.55);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+
+    .song-card-frame:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 224, 224, 0.28);
+    }
+
+    .song-card-inner {
+      background: #1C1C1E;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 118px;
+    }
+
+    .song-cover {
+      width: 84px;
+      height: 84px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .play-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #18181B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .play-circle-btn:hover {
+      transform: scale(1.07);
+      background: #F4F4F5;
+    }
+
+    .play-circle-btn:active {
+      transform: scale(0.94);
+    }
+
+
+    /* Bagian scroll terakhir: pola hati halus + tulisan "I love you, to the moon and back." diketik 0.5x */
+    .finale-section {
+      min-height: 100vh;
+      width: 100%;
+      background-color: #360303;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(193, 26, 20, 0.603) 0%, rgba(32, 2, 2, 0.88) 78%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%236A1111' fill-opacity='0.34'%3E%3Cpath d='M28 24c0-5.2 4.2-9.2 9.2-9.2 2.9 0 5.5 1.4 7.2 3.5 1.7-2.1 4.3-3.5 7.2-3.5 5 0 9.2 4 9.2 9.2 0 9.6-16.4 18.6-16.4 18.6S28 33.6 28 24z'/%3E%3Cpath d='M78 14c0-3.2 2.5-5.7 5.7-5.7 1.8 0 3.4.8 4.4 2.2 1-1.4 2.6-2.2 4.4-2.2 3.2 0 5.7 2.5 5.7 5.7 0 6-10.1 11.6-10.1 11.6S78 20 78 14z'/%3E%3Cpath d='M16 74c0-3.5 2.8-6.3 6.3-6.3 2 0 3.8.9 4.9 2.4 1.1-1.5 2.9-2.4 4.9-2.4 3.5 0 6.3 2.8 6.3 6.3 0 6.6-11.2 12.8-11.2 12.8S16 80.6 16 74z'/%3E%3Cpath d='M74 84c0-5.4 4.3-9.6 9.6-9.6 3 0 5.7 1.4 7.5 3.7 1.8-2.3 4.5-3.7 7.5-3.7 5.3 0 9.6 4.2 9.6 9.6 0 10-17.1 19.4-17.1 19.4S74 94 74 84z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, 140px 140px;
+      background-position: center, top left;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 1.75rem;
+      position: relative;
+      z-index: 15;
+    }
+
+    .finale-message {
+      font-family: 'Caveat', cursive;
+      font-weight: 500;
+      font-style: italic;
+      color: #FFF9F7;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
+      letter-spacing: 0.015em;
+      line-height: 1.35;
+    }
+
+    .finale-cursor::after {
+      content: '|';
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-weight: 300;
+      font-size: 0.72em;
+      color: #FFE0E0;
+      margin-left: 4px;
+      animation: blinkCaret 0.95s infinite;
+    }
+
+
+    @keyframes floatScrollHint {
+      0%, 100% {
+        transform: translate(-50%, 0px);
+      }
+      50% {
+        transform: translate(-50%, -7px);
+      }
+    }
+
+    .scroll-float {
+      animation: floatScrollHint 2.2s ease-in-out infinite;
+    }
+
+    @media (max-width: 400px) {
+      .pin-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.125rem;
+      }
+    }
+  </style>
+</head>
+<body class="scroll-locked">
+
+  <!-- =======================================================================
+       1. LAYAR UTAMA: INPUT PIN ("000000") SESUAI REFERENSI FOTO 1
+       ======================================================================= -->
+  <main id="lock-screen" class="fixed inset-0 z-30 flex flex-col items-center justify-center bg-[#F9EFE6] transition-opacity duration-500">
+    <div class="flex flex-col items-center w-full max-w-xs px-6">
+      <!-- Ikon Hati Merah Tua di Atas -->
+      <div class="mb-7 heart-pulse">
+        <svg width="64" height="58" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 55.5C32 55.5 4 38.2 4 18.2C4 9.5 10.8 3 19.1 3C24.5 3 29.3 5.9 32 10.3C34.7 5.9 39.5 3 44.9 3C53.2 3 60 9.5 60 18.2C60 38.2 32 55.5 32 55.5Z" fill="#BE344B" />
+        </svg>
+      </div>
+
+      <!-- 6 Lingkaran Indikator PIN -->
+      <div id="pin-dots" class="flex items-center justify-center gap-3.5 mb-10">
+        <span class="pin-dot w-3 h-3 rounded-full border border-[#BE344B] transition-all duration-200"></span>
+        <span class="pin-dot w-3 h-3 rounded-full border border-[#BE344B] transition-all duration-200"></span>
+        <span class="pin-dot w-3 h-3 rounded-full border border-[#BE344B] transition-all duration-200"></span>
+        <span class="pin-dot w-3 h-3 rounded-full border border-[#BE344B] transition-all duration-200"></span>
+        <span class="pin-dot w-3 h-3 rounded-full border border-[#BE344B] transition-all duration-200"></span>
+        <span class="pin-dot w-3 h-3 rounded-full border border-[#BE344B] transition-all duration-200"></span>
+      </div>
+
+      <!-- Keypad Angka Bulat 3x4 -->
+      <div class="grid grid-cols-3 gap-x-5 gap-y-4">
+        <button type="button" class="pin-btn" onclick="pressDigit('1')">1</button>
+        <button type="button" class="pin-btn" onclick="pressDigit('2')">2</button>
+        <button type="button" class="pin-btn" onclick="pressDigit('3')">3</button>
+
+        <button type="button" class="pin-btn" onclick="pressDigit('4')">4</button>
+        <button type="button" class="pin-btn" onclick="pressDigit('5')">5</button>
+        <button type="button" class="pin-btn" onclick="pressDigit('6')">6</button>
+
+        <button type="button" class="pin-btn" onclick="pressDigit('7')">7</button>
+        <button type="button" class="pin-btn" onclick="pressDigit('8')">8</button>
+        <button type="button" class="pin-btn" onclick="pressDigit('9')">9</button>
+
+        <button type="button" class="pin-btn pin-btn-action text-base font-semibold" onclick="clearPin()" aria-label="Clear PIN">C</button>
+        <button type="button" class="pin-btn" onclick="pressDigit('0')">0</button>
+        <button type="button" class="pin-btn pin-btn-action" onclick="backspacePin()" aria-label="Hapus digit">
+          <svg width="22" height="16" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.5 1.5H21.5C22.0523 1.5 22.5 1.94772 22.5 2.5V15.5C22.5 16.0523 22.0523 16.5 21.5 16.5H8.5L1.5 9L8.5 1.5Z" stroke="#BE344B" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M12.5 6L17.5 12M17.5 6L12.5 12" stroke="#BE344B" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       2. BAGIAN ATAS: KOLASE POLAROID & TEKS "I love u so much, pinguin ♡"
+       ======================================================================= -->
+  <section id="reveal-stage" class="relative w-full h-screen bg-[#520909] opacity-0 pointer-events-none transition-opacity duration-500 overflow-hidden">
+    <!-- Lapisan Vignette Halus agar Tepi Terasa Hangat & Dalam -->
+    <div class="absolute inset-0 pointer-events-none z-10" style="background: radial-gradient(circle at center, rgba(82, 9, 9, 0.12) 0%, rgba(36, 2, 2, 0.58) 100%);"></div>
+
+    <!-- Wadah Foto-Foto Polaroid -->
+    <div id="polaroid-collage" class="relative w-full h-full"></div>
+
+    <!-- Tulisan Tengah Romantis -->
+    <div class="absolute inset-0 z-20 flex items-center justify-center px-6 pointer-events-none">
+      <h1 id="love-message" class="script-message typing-cursor text-center text-5xl sm:text-7xl md:text-8xl tracking-wide"></h1>
+    </div>
+
+    <!-- Teks "SCROLL" Pajangan Mengambang Naik-Turun (Hanya di Bagian Foto Polaroid) -->
+    <div
+      id="scroll-indicator"
+      aria-hidden="true"
+      class="absolute bottom-6 left-1/2 z-20 opacity-0 transition-opacity duration-700 pointer-events-none select-none scroll-float"
+    >
+      <span class="text-[10px] sm:text-xs tracking-[0.38em] text-[#F5D6D6]/75 font-medium uppercase">SCROLL</span>
+    </div>
+
+    <!-- Tombol "Ganti Foto" di Kiri Bawah Bagian Foto Polaroid -->
+    <button
+      type="button"
+      id="ganti-foto-btn"
+      onclick="openPhotoModal()"
+      class="absolute bottom-5 left-5 z-20 px-4 py-2.5 rounded-full bg-[#FAF6F2]/90 hover:bg-white text-[#520909] text-xs sm:text-sm font-medium shadow-lg backdrop-blur-sm transition transform hover:-translate-y-0.5 active:scale-95 opacity-0 pointer-events-none duration-700 cursor-pointer"
+    >
+      Ganti Foto
+    </button>
+
+    <!-- Tombol "↑ Go to the start" Tetap di Pojok Kanan Bawah Layar -->
+    <div id="bottom-right-controls" class="fixed bottom-5 right-5 z-20 flex items-center gap-2.5 opacity-0 pointer-events-none transition-opacity duration-700">
+      <button
+        type="button"
+        onclick="resetToStart()"
+        class="px-5 py-2.5 rounded-full bg-[#FAF6F2] hover:bg-white text-[#520909] text-xs sm:text-sm font-semibold shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+      >
+        ↑ Go to the start
+      </button>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       3. BAGIAN BAWAH (SCROLL): KARTU SURAT CINTA DENGAN EFEK KETIK FOKUS
+       ======================================================================= -->
+  <section id="letter-section" class="letter-section hidden" aria-label="Surat Cinta">
+    <div class="w-full max-w-[780px] flex flex-col items-center">
+      <article id="letter-card" class="letter-card text-center">
+        <h2 id="letter-greeting" class="letter-greeting text-3xl sm:text-4xl mb-6 min-h-[2.5rem]"></h2>
+        <p id="letter-body" class="letter-body text-xl sm:text-2xl md:text-[1.65rem] min-h-[12rem]"></p>
+        <p id="letter-signoff" class="letter-signoff text-2xl sm:text-3xl min-h-[4.5rem]"></p>
+      </article>
+      <button
+        type="button"
+        id="keep-scrolling-hint"
+        onclick="scrollToSongsSection()"
+        class="keep-scrolling-hint"
+      >
+        KEEP SCROLLING
+      </button>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       3B. BAGIAN OUR TOP SONGS (SESUAI REFERENSI FOTO KEDUA)
+       ======================================================================= -->
+  <section id="songs-section" class="songs-section hidden" aria-label="Our Top Songs">
+    <div class="text-center mb-10">
+      <h2 class="songs-title text-4xl sm:text-5xl md:text-6xl">Our Top Songs</h2>
+      <p class="songs-subtitle">THE SOUNDTRACK OF US</p>
+    </div>
+
+    <div id="songs-grid" class="w-full max-w-5xl flex flex-wrap justify-center gap-6"></div>
+  </section>
+
+  <!-- =======================================================================
+       3C. SCROLL-AN TERAKHIR: "I love you, to the moon and back." (0.5x)
+       ======================================================================= -->
+  <section id="finale-section" class="finale-section hidden" aria-label="Pesan Penutup">
+    <p id="finale-message" class="finale-message text-center text-4xl sm:text-6xl md:text-[3.65rem] px-4"></p>
+  </section>
+
+  <!-- =======================================================================
+       4. KANVAS ANIMASI BUNGA BOTANI CAT AIR (MEKAR BERPUTAR -> TERBELAH KIRI KANAN)
+       ======================================================================= -->
+  <canvas id="flower-canvas" class="fixed inset-0 z-40 pointer-events-none"></canvas>
+
+  <!-- =======================================================================
+       5. MODAL UPLOAD FOTO PRIBADI UNTUK KOLASE POLAROID
+       ======================================================================= -->
+  <div id="photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm px-4">
+    <div class="bg-[#FAF6F2] text-[#3D2B2E] w-full max-w-md rounded-3xl p-6 shadow-2xl border border-white">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-semibold text-[#520909]">Kustomisasi Foto Kenangan</h2>
+        <button type="button" onclick="closePhotoModal()" class="w-8 h-8 rounded-full bg-[#F0D5D5] text-[#BE344B] flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-[#6E5659] mb-5 leading-relaxed">
+        Pilih beberapa foto kenangan kalian dari galeri untuk menghiasi bingkai Polaroid di latar belakang.
+      </p>
+
+      <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-[#BE344B]/40 rounded-2xl bg-[#F9EFE6] hover:bg-[#F3E4D7] transition cursor-pointer mb-4">
+        <span class="text-sm font-medium text-[#BE344B]">+ Pilih Foto dari Perangkat</span>
+        <span class="text-xs text-[#8A7073] mt-1">Bisa pilih banyak foto sekaligus (JPG, PNG, WEBP)</span>
+        <input type="file" id="photo-input" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" />
+      </label>
+
+      <div class="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="resetDefaultPhotos()"
+          class="px-4 py-2 rounded-full text-xs font-medium bg-[#F0D5D5] text-[#BE344B] hover:bg-[#E7C2C2] transition cursor-pointer"
+        >
+          Kembalikan Foto Bawaan
+        </button>
+        <button
+          type="button"
+          onclick="closePhotoModal()"
+          class="px-5 py-2 rounded-full text-xs font-semibold bg-[#520909] text-white hover:bg-[#6E1111] transition cursor-pointer"
+        >
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. KONFIGURASI UTAMA, PESAN KETIK & STATE PIN ("000000")
+       ========================================================================= */
+    const CORRECT_PIN = "000000";
+    const MESSAGE_TEXT = "I love u so much, pinguin♡";
+
+    const LETTER_GREETING = "My Lovely,";
+    const LETTER_BODY =
+      "i am writing this to show how truly i love you\n" +
+      "dengan semua apa yang ada padamu\n" +
+      "itu adalah suatu kecantikan yang sungguh aku puja.\n" +
+      "Tidak ada diantara lain yang sepertimu, hanya kamu.\n" +
+      "Dan terkadang apa yang engkau risaukan padaku\n" +
+      "justru aku hanya bisa memikirkanmu, tanpa beban, hanya rindu,\n" +
+      "Selamanya dan aku akan selalu milikmu.";
+    const LETTER_SIGNOFF = "Angin, untuk meniup rambutmu. Aku, untuk mencintaimu.\n\n~f .";
+    const FINALE_TEXT = "I love you, to the moon and back.";
+
+    const TOP_SONGS = [
+      {
+        title: "Best Friend",
+        artist: "Rex Orange County",
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0-USd_OPNr5NLTCaSrdUf_UhtChEGP34MhyYqy_h_xQ&s=10",
+        spotifyUrl: "https://open.spotify.com/track/3rPtS4nfpy7PsARctAWpzd?si=6ggb2_shSoGtlGnOuMdiRw",
+        freq: 392.00
+      },
+
+      
+      {
+        title: "Beautiful Boy (Darling Boy)",
+        artist: "John Lennon",
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMaYgyrxaiIRSAqLet-rQnMSJHzcBNkqXpQC_-02_xag&s=10",
+        spotifyUrl: "https://open.spotify.com/track/5URfZHMlUWTWxPvvSBWcPk?si=nL9bPq5KS3CRsLH8I-B6mg",
+        freq: 440.00
+      },
+      {
+        title: "Alexandra",
+        artist: "Reality Club",
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTzb68w5tpKn1jsFXYTGW4NrXgtSyhKiCCYShisi3DSQ&s=10",
+        spotifyUrl: "https://open.spotify.com/track/4qb4H9CBGtfzWu5GBlkxSc?si=DdmZFtSpRnWzHw8WdBb-ww",
+        freq: 493.88
+      },
+      {
+        title: "Until I Found You",
+        artist: "Stephen Sanchez",
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfkQ08JNSJ63ktrngZ3MjaxZsjukUlFFWzVdNzQnPc8w&s=10",
+        spotifyUrl: "https://open.spotify.com/track/1Y3LN4zO1Edc2EluIoSPJN?si=yAbfkX06RMeYtJnlgcKAwg",
+        freq: 523.25
+      },
+      {
+        title: "I Love You So",
+        artist: "The Walters",
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIcAtsxpy4rJcb9uk-cWcj02b_QxMOOuX56qU20Uc17A&s=10",
+        spotifyUrl: "https://open.spotify.com/track/4SqWKzw0CbA05TGszDgMlc?si=vk-KRx7kTiGoDhG178ps5A",
+        freq: 587.33
+
+
+        
+      }
+    ];
+    
+
+    const DEFAULT_PHOTOS = [
+      "IMG_5628.jpg",
+      "3d2491f9-c967-4528-ab8e-e12660c7ca32.jpg",
+      "698bb86e-48b9-4e56-bd2c-183ac18c1e3e.jpg",
+      "1206c4f1-2d14-420b-b673-74d2533386f4.jpg",
+      "03894a8c-9fe8-4eea-938c-ad474eb16113.jpg",
+      "a7b67337-914b-48b3-8288-f21614ecac03.jpg",
+      "ce0ba64e-a889-4e81-958f-c5980d677800.jpg",
+      "IMG_4244.jpg",
+      "IMG_4250.jpg",
+      "IMG_5072.jpg",
+      "IMG_5520.jpg",
+      "IMG_5523.jpg",
+      "IMG_4079.jpg",
+      "IMG_6402.jpg",
+      "IMG_20260123_222124_475.jpg",
+      "IMG_7516.jpg",
+      "IMG_7533.jpg",
+      "IMG_8964.jpg",
+      "IMG_9907.jpg",
+      "IMG_20260123_221931_526.jpg"
+    ];
+
+    let activePhotos = [...DEFAULT_PHOTOS];
+    let enteredPin = "";
+    let isUnlocking = false;
+    let isUnlocked = false;
+
+    const lockScreen = document.getElementById("lock-screen");
+    const revealStage = document.getElementById("reveal-stage");
+    const pinDotsContainer = document.getElementById("pin-dots");
+    const pinDots = document.querySelectorAll(".pin-dot");
+
+    function updatePinDots() {
+      pinDots.forEach((dot, idx) => {
+        if (idx < enteredPin.length) {
+          dot.classList.add("bg-[#BE344B]", "scale-110");
+        } else {
+          dot.classList.remove("bg-[#BE344B]", "scale-110");
+        }
+      });
+    }
+
+    function pressDigit(digit) {
+      if (isUnlocking || enteredPin.length >= CORRECT_PIN.length) return;
+      enteredPin += digit;
+      updatePinDots();
+
+      if (enteredPin.length === CORRECT_PIN.length) {
+        if (enteredPin === CORRECT_PIN) {
+          isUnlocking = true;
+          setTimeout(() => {
+            startFlowerSequence();
+          }, 220);
+        } else {
+          pinDotsContainer.classList.remove("animate-shake");
+          void pinDotsContainer.offsetWidth;
+          pinDotsContainer.classList.add("animate-shake");
+          setTimeout(() => {
+            enteredPin = "";
+            updatePinDots();
+          }, 420);
+        }
+      }
+    }
+
+    function clearPin() {
+      if (isUnlocking) return;
+      enteredPin = "";
+      updatePinDots();
+    }
+
+    function backspacePin() {
+      if (isUnlocking || enteredPin.length === 0) return;
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (lockScreen.style.display === "none") return;
+      if (e.key >= "0" && e.key <= "9") {
+        pressDigit(e.key);
+      } else if (e.key === "Backspace") {
+        backspacePin();
+      } else if (e.key === "Escape" || e.key.toLowerCase() === "c") {
+        clearPin();
+      }
+    });
+
+    /* =========================================================================
+       2. GENERATOR ILUSTRASI BOTANI CAT AIR REALISTIS (WATERCOLOR BOTANICAL)
+       ========================================================================= */
+    // Palet warna lebih kaya, tebal, dan berkarakter namun tetap lembut dan harmonis di mata
+    const BOTANICAL_SPECIES = [
+      { kind: "ranunculus", base: "#FF7B9C", mid: "#E83E6B", deep: "#99153A", edge: "#FFC2D1", center: "#4A0A1C" },
+      { kind: "poppy",      base: "#E8381A", mid: "#C21D06", deep: "#6E0900", edge: "#FF7E66", center: "#1A0D0A" },
+      { kind: "anemone",    base: "#2E7CF6", mid: "#1557C0", deep: "#092863", edge: "#8AB8FF", center: "#081024" },
+      { kind: "anemone",    base: "#864CE8", mid: "#5E2BC2", deep: "#2E0F70", edge: "#C7A6FF", center: "#160736" },
+      { kind: "ranunculus", base: "#FFCE47", mid: "#F0A518", deep: "#B56D04", edge: "#FFEAA1", center: "#693D02" },
+      { kind: "anemone",    base: "#47C99F", mid: "#1F9E75", deep: "#0D5C43", edge: "#A3F0D6", center: "#083325" },
+      { kind: "hellebore",  base: "#FFFDF9", mid: "#E8E3D5", deep: "#A69F8B", edge: "#FFFFFF", center: "#5A6132" },
+      { kind: "poppy",      base: "#F26419", mid: "#C94404", deep: "#782300", edge: "#FFA36E", center: "#240C00" },
+      { kind: "succulent",  base: "#8FA893", mid: "#5E7D63", deep: "#344D38", edge: "#CBE0CE", center: "#1F3022" },
+      { kind: "ranunculus", base: "#4BA86A", mid: "#2A7D46", deep: "#144A27", edge: "#9EE0B4", center: "#0B2E17" }
+    ];
+
+    const flowerSprites = [];
+
+    function traceOrganicPetal(ctx, w, h, ruffleAmp, seed) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+
+      const steps = 18;
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        const spread = Math.sin(t * Math.PI * 0.88) * w;
+        const y = -t * h;
+        const wave = Math.sin(t * 10.5 + seed) * ruffleAmp * t;
+        ctx.lineTo(-spread + wave, y);
+      }
+
+      for (let i = -5; i <= 5; i++) {
+        const pt = i / 5;
+        const px = pt * (w * 0.58);
+        const py = -h - Math.cos(pt * Math.PI * 0.5) * (h * 0.085) + Math.sin(i * 2.2 + seed) * ruffleAmp;
+        ctx.lineTo(px, py);
+      }
+
+      for (let i = steps; i >= 1; i--) {
+        const t = i / steps;
+        const spread = Math.sin(t * Math.PI * 0.88) * w;
+        const y = -t * h;
+        const wave = Math.cos(t * 10.5 + seed) * ruffleAmp * t;
+        ctx.lineTo(spread + wave, y);
+      }
+
+      ctx.closePath();
+    }
+
+    function paintWatercolorPetal(ctx, spec, width, height, ruffle, seed, alphaScale = 1) {
+      ctx.save();
+      traceOrganicPetal(ctx, width, height, ruffle, seed);
+
+      // Gradien warna lebih pekat & tebal dari pangkal ke ujung kelopak
+      const washGrad = ctx.createRadialGradient(0, -height * 0.12, 2, 0, -height * 0.55, height * 0.98);
+      washGrad.addColorStop(0, spec.deep);
+      washGrad.addColorStop(0.42, spec.mid);
+      washGrad.addColorStop(0.84, spec.base);
+      washGrad.addColorStop(1, spec.edge);
+
+      ctx.globalAlpha = 0.94 * alphaScale;
+      ctx.fillStyle = washGrad;
+      ctx.fill();
+
+      ctx.clip();
+
+      // Pigmen bercak cat air & serat lipatan agar tekstur kelopak terasa tebal dan hidup
+      for (let b = 0; b < 4; b++) {
+        const bx = Math.sin(seed + b * 2.3) * 0.48 * width;
+        const by = -height * (0.28 + b * 0.18);
+        const br = width * (0.52 + (b % 2) * 0.25);
+        const blotchGrad = ctx.createRadialGradient(bx, by, 1, bx, by, br);
+        blotchGrad.addColorStop(0, b % 2 === 0 ? spec.deep : spec.mid);
+        blotchGrad.addColorStop(0.65, spec.base);
+        blotchGrad.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.globalAlpha = 0.34 * alphaScale;
+        ctx.fillStyle = blotchGrad;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Garis serat halus (veins) mengikuti lengkungan kelopak
+      ctx.strokeStyle = spec.deep;
+      ctx.lineWidth = 1.05;
+      ctx.globalAlpha = 0.28 * alphaScale;
+      const veinCount = 9;
+      for (let v = -veinCount; v <= veinCount; v++) {
+        const ratio = v / veinCount;
+        ctx.beginPath();
+        ctx.moveTo(ratio * (width * 0.14), -2);
+        ctx.quadraticCurveTo(
+          ratio * (width * 0.6),
+          -height * 0.52,
+          ratio * (width * 0.88),
+          -height * 0.96
+        );
+        ctx.stroke();
+      }
+
+      // Butiran tekstur halus cat air / kertas botani
+      for (let g = 0; g < 18; g++) {
+        const gx = Math.sin(seed * 3.1 + g * 1.7) * width * 0.82;
+        const gy = -((g * 17 + seed * 11) % Math.max(24, height * 0.92));
+        const gr = 0.9 + (g % 3) * 0.65;
+        ctx.fillStyle = g % 2 === 0 ? spec.deep : "rgba(255, 255, 255, 0.35)";
+        ctx.globalAlpha = 0.16 * alphaScale;
+        ctx.beginPath();
+        ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Tepi kelopak lebih bertekstur & tegas tanpa terlihat kaku
+      traceOrganicPetal(ctx, width, height, ruffle, seed);
+      ctx.strokeStyle = spec.deep;
+      ctx.lineWidth = 1.85;
+      ctx.globalAlpha = 0.36 * alphaScale;
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.52)";
+      ctx.lineWidth = 1.05;
+      ctx.globalAlpha = 0.48 * alphaScale;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function paintBotanicalCenter(ctx, spec, kind) {
+      ctx.save();
+
+      const shadowGrad = ctx.createRadialGradient(0, 0, 4, 0, 0, 38);
+      shadowGrad.addColorStop(0, spec.deep);
+      shadowGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = shadowGrad;
+      ctx.globalAlpha = 0.48;
+      ctx.beginPath();
+      ctx.arc(0, 0, 38, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (kind === "ranunculus" || kind === "succulent") {
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.fillStyle = i % 2 === 0 ? spec.deep : spec.mid;
+          ctx.strokeStyle = spec.edge;
+          ctx.lineWidth = 0.85;
+          ctx.globalAlpha = 0.85;
+          ctx.beginPath();
+          ctx.arc(0, -7, 8.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.fillStyle = spec.center;
+        ctx.globalAlpha = 0.88;
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        const coreRadius = kind === "poppy" ? 18 : 13.5;
+
+        const coreGrad = ctx.createRadialGradient(-3, -3, 2, 0, 0, coreRadius);
+        coreGrad.addColorStop(0, "#4F5436");
+        coreGrad.addColorStop(0.65, spec.center);
+        coreGrad.addColorStop(1, "#0D0908");
+        ctx.fillStyle = coreGrad;
+        ctx.globalAlpha = 0.95;
+        ctx.beginPath();
+        ctx.arc(0, 0, coreRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(235, 225, 190, 0.38)";
+        ctx.lineWidth = 0.95;
+        for (let r = 0; r < 8; r++) {
+          const ra = (r / 8) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(ra) * (coreRadius - 2), Math.sin(ra) * (coreRadius - 2));
+          ctx.stroke();
+        }
+
+        for (let d = 0; d < 14; d++) {
+          const da = (d / 14) * Math.PI * 2 + 0.3;
+          const dr = (d % 3 + 1) * (coreRadius * 0.24);
+          ctx.fillStyle = "rgba(255, 245, 215, 0.45)";
+          ctx.beginPath();
+          ctx.arc(Math.cos(da) * dr, Math.sin(da) * dr, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const stamenCount = 48;
+        for (let s = 0; s < stamenCount; s++) {
+          const angle = (s / stamenCount) * Math.PI * 2 + Math.sin(s) * 0.08;
+          const innerR = coreRadius - 1;
+          const outerR = coreRadius + 7.5 + (s % 4) * 3.6;
+
+          ctx.strokeStyle = kind === "anemone" ? "rgba(25, 20, 45, 0.68)" : "rgba(60, 45, 25, 0.58)";
+          ctx.lineWidth = 0.85;
+          ctx.globalAlpha = 0.78;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(angle) * innerR, Math.sin(angle) * innerR);
+          ctx.lineTo(Math.cos(angle) * outerR, Math.sin(angle) * outerR);
+          ctx.stroke();
+
+          const tipX = Math.cos(angle) * outerR;
+          const tipY = Math.sin(angle) * outerR;
+          ctx.fillStyle = kind === "anemone"
+            ? (s % 3 === 0 ? "#FFFFFF" : "#E8E2FF")
+            : (s % 2 === 0 ? "#F7DC6F" : "#F39C12");
+          ctx.globalAlpha = 0.94;
+          ctx.beginPath();
+          ctx.arc(tipX, tipY, s % 2 === 0 ? 2.0 : 1.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function initFlowerSprites() {
+      if (flowerSprites.length > 0) return;
+
+      BOTANICAL_SPECIES.forEach((spec, idx) => {
+        const size = 380;
+        const offCanvas = document.createElement("canvas");
+        offCanvas.width = size;
+        offCanvas.height = size;
+        const octx = offCanvas.getContext("2d");
+        const cx = size / 2;
+        const cy = size / 2;
+
+        octx.save();
+        octx.translate(cx, cy);
+
+        const dropGrad = octx.createRadialGradient(0, 7, 32, 0, 7, 165);
+        dropGrad.addColorStop(0, "rgba(35, 16, 18, 0.25)");
+        dropGrad.addColorStop(1, "rgba(35, 16, 18, 0)");
+        octx.fillStyle = dropGrad;
+        octx.beginPath();
+        octx.arc(0, 7, 165, 0, Math.PI * 2);
+        octx.fill();
+
+        if (spec.kind === "ranunculus") {
+          const rings = [
+            { count: 11, w: 56, h: 138, ruffle: 2.3 },
+            { count: 10, w: 49, h: 117, ruffle: 2.0 },
+            { count: 9,  w: 43, h: 96,  ruffle: 1.8 },
+            { count: 8,  w: 36, h: 75,  ruffle: 1.5 },
+            { count: 7,  w: 29, h: 56,  ruffle: 1.2 },
+            { count: 6,  w: 22, h: 39,  ruffle: 1.0 },
+            { count: 5,  w: 16, h: 25,  ruffle: 0.8 }
+          ];
+
+          rings.forEach((ring, rIdx) => {
+            for (let p = 0; p < ring.count; p++) {
+              const angle = (p / ring.count) * Math.PI * 2 + rIdx * 0.55;
+              octx.save();
+              octx.rotate(angle);
+              paintWatercolorPetal(octx, spec, ring.w, ring.h, ring.ruffle, idx * 10 + rIdx * 3 + p, 0.94);
+              octx.restore();
+            }
+          });
+        } else if (spec.kind === "succulent") {
+          const rings = [
+            { count: 10, w: 44, h: 140, ruffle: 1.0 },
+            { count: 9,  w: 37, h: 113, ruffle: 0.9 },
+            { count: 8,  w: 31, h: 86,  ruffle: 0.8 },
+            { count: 7,  w: 25, h: 60,  ruffle: 0.7 },
+            { count: 6,  w: 19, h: 38,  ruffle: 0.5 }
+          ];
+
+          rings.forEach((ring, rIdx) => {
+            for (let p = 0; p < ring.count; p++) {
+              const angle = (p / ring.count) * Math.PI * 2 + rIdx * 0.42;
+              octx.save();
+              octx.rotate(angle);
+              paintWatercolorPetal(octx, spec, ring.w, ring.h, ring.ruffle, idx * 7 + rIdx + p, 0.96);
+              octx.restore();
+            }
+          });
+        } else {
+          const outerCount = spec.kind === "poppy" ? 6 : 8;
+          for (let p = 0; p < outerCount; p++) {
+            const angle = (p / outerCount) * Math.PI * 2 + (p % 2) * 0.08;
+            octx.save();
+            octx.rotate(angle);
+            paintWatercolorPetal(
+              octx,
+              spec,
+              spec.kind === "poppy" ? 90 : 72,
+              144,
+              spec.kind === "poppy" ? 4.4 : 2.9,
+              idx * 13 + p,
+              0.94
+            );
+            octx.restore();
+          }
+
+          const innerCount = spec.kind === "poppy" ? 5 : 7;
+          for (let p = 0; p < innerCount; p++) {
+            const angle = (p / innerCount) * Math.PI * 2 + 0.38;
+            octx.save();
+            octx.rotate(angle);
+            paintWatercolorPetal(
+              octx,
+              spec,
+              spec.kind === "poppy" ? 75 : 58,
+              110,
+              spec.kind === "poppy" ? 3.6 : 2.3,
+              idx * 17 + p + 5,
+              0.88
+            );
+            octx.restore();
+          }
+        }
+
+        paintBotanicalCenter(octx, spec, spec.kind);
+
+        octx.restore();
+        flowerSprites.push(offCanvas);
+      });
+    }
+
+    /* =========================================================================
+       3. ANIMASI BUNGA BERPUTAR MENUTUPI 100% LAYAR -> MEMBELAH KIRI & KANAN
+       ========================================================================= */
+    const canvas = document.getElementById("flower-canvas");
+    const ctx = canvas.getContext("2d");
+    let flowers = [];
+    let animFrameId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function generateFlowerField() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const maxDist = Math.hypot(cx, cy) * 1.26;
+
+      flowers = [];
+      const count = Math.min(420, Math.max(260, Math.floor((w * h) / 3350)));
+
+      for (let i = 0; i < count; i++) {
+        // Urutan muncul bertahap secara spiral dari tengah ke luar atau berlapis perlahan
+        const t = i / count;
+        const goldenAngle = i * 2.399963229728653;
+        const dist = Math.sqrt(t) * maxDist + (Math.random() - 0.5) * 34;
+
+        const targetX = cx + Math.cos(goldenAngle) * dist;
+        const targetY = cy + Math.sin(goldenAngle) * dist;
+
+        const organicSplitLine = cx + Math.sin(targetY * 0.013) * 34 + (Math.random() - 0.5) * 28;
+        const side = targetX < organicSplitLine ? -1 : 1;
+
+        flowers.push({
+          sprite: flowerSprites[i % flowerSprites.length],
+          startAngle: goldenAngle - Math.PI * 1.15,
+          dist,
+          partDistance: (w * 0.64) + Math.random() * 150,
+          side,
+          size: (Math.min(w, h) < 600 ? 115 : 162) + Math.random() * 76,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 1.15,
+          // Jeda kemunculan disebar bertahap sepanjang fase mekar sehingga layar tertutup pelan-pelan
+          spawnRatio: t * 0.68 + Math.random() * 0.08
+        });
+      }
+    }
+
+    function easeOutQuart(x) {
+      return 1 - Math.pow(1 - x, 4);
+    }
+
+    function easeInOutSine(x) {
+      return -(Math.cos(Math.PI * x) - 1) / 2;
+    }
+
+    function easeInOutCubic(x) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+
+    function startFlowerSequence() {
+      initFlowerSprites();
+      resizeCanvas();
+      buildPolaroidCollage();
+      generateFlowerField();
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+      revealStage.classList.remove("pointer-events-none");
+      revealStage.style.opacity = "1";
+
+      const startTime = performance.now();
+      // Fase 1: Bunga muncul satu per satu sambil memutari layar secara perlahan hingga menutup penuh (4.8 detik)
+      const fillScreenDuration = 4800;
+      // Fase 2: Bertahan menutupi seluruh layar & berputar anggun sebelum membelah (total hingga 7.4 detik)
+      const spinDuration = 7400;
+      // Fase 3: Terbelah perlahan ke kiri dan kanan membuka kolase polaroid (2.4 detik)
+      const partDuration = 2400;
+
+      let backgroundSwitched = false;
+      let textStarted = false;
+
+      function render(now) {
+        const elapsed = now - startTime;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+
+        // Tunggu hingga bunga benar-benar padat menutupi layar (~88% dari fase menutup layar) baru ganti latar ke polaroid
+        if (!backgroundSwitched && elapsed >= fillScreenDuration * 0.88) {
+          backgroundSwitched = true;
+          lockScreen.style.opacity = "0";
+          lockScreen.style.pointerEvents = "none";
+          setTimeout(() => {
+            lockScreen.style.display = "none";
+          }, 600);
+        }
+
+        if (!textStarted && elapsed >= spinDuration + 300) {
+          textStarted = true;
+          startTypingMessage();
+        }
+
+        let partProgress = 0;
+        if (elapsed > spinDuration) {
+          const rawPart = Math.min(1, (elapsed - spinDuration) / partDuration);
+          partProgress = easeInOutCubic(rawPart);
+        }
+
+        // Gerakan memutar lembut dengan kurva halus (easeInOutSine) agar tidak menyentak
+        const rawOrbit = Math.min(1, elapsed / spinDuration);
+        const smoothOrbit = easeInOutSine(rawOrbit);
+        const totalOrbitSweep = Math.PI * 2.2;
+        const continuousOrbitAngle = smoothOrbit * totalOrbitSweep;
+
+        for (let i = 0; i < flowers.length; i++) {
+          const f = flowers[i];
+
+          // Setiap bunga punya waktu mulai mekar bertahap sepanjang fillScreenDuration
+          const flowerStartTime = f.spawnRatio * (fillScreenDuration * 0.65);
+          const individualBloomTime = fillScreenDuration * 0.42;
+          const rawLocalBloom = Math.max(0, Math.min(1, (elapsed - flowerStartTime) / individualBloomTime));
+          const easedBloom = easeOutQuart(rawLocalBloom);
+
+          if (easedBloom <= 0.005) continue;
+
+          // Bunga bergerak melingkar perlahan menuju posisi penuhnya sambil mekar dari kecil
+          const orbitRadiusFactor = 0.25 + 0.75 * easedBloom;
+          const currentDist = f.dist * orbitRadiusFactor;
+          const swirlOffset = (1 - easedBloom) * 0.85;
+          const currentAngle = f.startAngle + continuousOrbitAngle - swirlOffset;
+
+          let x = cx + Math.cos(currentAngle) * currentDist;
+          let y = cy + Math.sin(currentAngle) * currentDist;
+
+          if (partProgress > 0) {
+            const angleAtSplit = f.startAngle + totalOrbitSweep;
+            const xAtSplit = cx + Math.cos(angleAtSplit) * f.dist;
+            const yAtSplit = cy + Math.sin(angleAtSplit) * f.dist;
+            const organicSplitLine = cx + Math.sin(yAtSplit * 0.013) * 34;
+            const dynamicSide = xAtSplit < organicSplitLine ? -1 : 1;
+
+            x += dynamicSide * f.partDistance * partProgress;
+          }
+
+          // Skala membesar lembut dari 0.12 ke 1.0 tanpa lompatan
+          const scale = 0.12 + 0.88 * easedBloom;
+          const drawSize = f.size * scale;
+          const rotation = f.rot + smoothOrbit * f.rotSpeed * 3.2 + partProgress * f.side * 0.45;
+
+          // Fade-in lembut saat bunga pertama muncul, dan fade-out lembut di akhir pembelahan
+          const fadeInAlpha = Math.min(1, rawLocalBloom * 1.8);
+          const fadeOutAlpha = partProgress > 0.86 ? Math.max(0, 1 - (partProgress - 0.86) / 0.14) : 1;
+
+          ctx.save();
+          ctx.globalAlpha = fadeInAlpha * fadeOutAlpha;
+          ctx.translate(x, y);
+          ctx.rotate(rotation);
+          ctx.drawImage(f.sprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+          ctx.restore();
+        }
+
+        if (elapsed < spinDuration + partDuration + 120) {
+          animFrameId = requestAnimationFrame(render);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          isUnlocked = true;
+          letterSection.classList.remove("hidden");
+          document.body.classList.remove("scroll-locked");
+          const scrollBtn = document.getElementById("scroll-indicator");
+          const gantiFotoBtn = document.getElementById("ganti-foto-btn");
+          const bottomRight = document.getElementById("bottom-right-controls");
+          scrollBtn.style.opacity = "1";
+          gantiFotoBtn.style.opacity = "1";
+          gantiFotoBtn.classList.remove("pointer-events-none");
+          bottomRight.style.opacity = "1";
+          bottomRight.classList.remove("pointer-events-none");
+        }
+      }
+
+      animFrameId = requestAnimationFrame(render);
+    }
+
+    /* =========================================================================
+       4. KOLASE FOTO POLAROID DI LATAR BELAKANG MERAH MARUN (FOTO 4 & 5)
+       ========================================================================= */
+    const POLAROID_SLOTS = [
+      { top: "2%",  left: "3%",   rot: -10, z: 2 },
+      { top: "1%",  left: "24%",  rot: 6,   z: 3 },
+      { top: "-2%", left: "44%",  rot: -8,  z: 4 },
+      { top: "0%",  left: "65%",  rot: 9,   z: 3 },
+      { top: "3%",  left: "84%",  rot: -7,  z: 2 },
+      { top: "16%", left: "-1%",  rot: 11,  z: 4 },
+      { top: "15%", left: "15%",  rot: -5,  z: 5 },
+      { top: "14%", left: "36%",  rot: 12,  z: 3 },
+      { top: "18%", left: "55%",  rot: -9,  z: 5 },
+      { top: "12%", left: "76%",  rot: 6,   z: 4 },
+      { top: "35%", left: "5%",   rot: -12, z: 3 },
+      { top: "34%", left: "24%",  rot: 7,   z: 6 },
+      { top: "33%", left: "45%",  rot: -5,  z: 7 },
+      { top: "32%", left: "84%",  rot: 10,  z: 3 },
+      { top: "53%", left: "1%",   rot: 5,   z: 4 },
+      { top: "58%", left: "21%",  rot: -11, z: 5 },
+      { top: "51%", left: "40%",  rot: 8,   z: 6 },
+      { top: "60%", left: "61%",  rot: -4,  z: 5 },
+      { top: "56%", left: "81%",  rot: 11,  z: 4 },
+      { top: "40%", left: "66%",  rot: 13,  z: 4 }
+    ];
+
+    function buildPolaroidCollage() {
+      const container = document.getElementById("polaroid-collage");
+      container.innerHTML = "";
+
+      const isMobile = window.innerWidth < 640;
+      const cardWidth = isMobile ? "clamp(112px, 31vw, 150px)" : "clamp(155px, 15.5vw, 225px)";
+
+      POLAROID_SLOTS.forEach((slot, idx) => {
+        const photoUrl = activePhotos[idx % activePhotos.length];
+        const card = document.createElement("div");
+        card.className = "polaroid-card";
+        card.style.top = slot.top;
+        card.style.left = slot.left;
+        card.style.width = cardWidth;
+        card.style.aspectRatio = "4 / 4.4";
+        card.style.transform = `rotate(${slot.rot}deg)`;
+        card.style.zIndex = slot.z;
+
+        const img = document.createElement("img");
+        img.src = photoUrl;
+        img.alt = `Kenangan ${idx + 1}`;
+        img.loading = "eager";
+        img.onerror = function () {
+          this.src = `https://placehold.co/400x440/7a1c1c/f6ede3?text=Kenangan+${idx + 1}`;
+        };
+
+        card.appendChild(img);
+        container.appendChild(card);
+      });
+    }
+
+    /* =========================================================================
+       5. ANIMASI MENGETIK TULISAN TANGAN "I love u so much, pinguin ♡"
+       ========================================================================= */
+    let typingTimeout = null;
+
+    function startTypingMessage() {
+      const msgEl = document.getElementById("love-message");
+      msgEl.textContent = "";
+      msgEl.classList.remove("typing-done");
+
+      let charIndex = 0;
+
+      function typeNextChar() {
+        if (charIndex < MESSAGE_TEXT.length) {
+          msgEl.textContent += MESSAGE_TEXT.charAt(charIndex);
+          charIndex++;
+          const speed = 65 + Math.random() * 45;
+          typingTimeout = setTimeout(typeNextChar, speed);
+        } else {
+          setTimeout(() => {
+            msgEl.classList.add("typing-done");
+          }, 1200);
+        }
+      }
+
+      typeNextChar();
+    }
+
+    /* =========================================================================
+       6. SCROLL KE BAWAH -> FOKUS SURAT CINTA & KETIK SAMPAI SELESAI
+       ========================================================================= */
+    const letterSection = document.getElementById("letter-section");
+    const songsSection = document.getElementById("songs-section");
+    const keepScrollingHint = document.getElementById("keep-scrolling-hint");
+    const letterCard = document.getElementById("letter-card");
+    const letterGreetingEl = document.getElementById("letter-greeting");
+    const letterBodyEl = document.getElementById("letter-body");
+    const letterSignoffEl = document.getElementById("letter-signoff");
+
+    let isLetterTyping = false;
+    let letterTypedOnce = false;
+    let letterTimers = [];
+    let audioCtx = null;
+    let activePlayingIdx = null;
+
+    function buildTopSongsCards() {
+      const grid = document.getElementById("songs-grid");
+      if (!grid || grid.children.length > 0) return;
+
+      TOP_SONGS.forEach((song, idx) => {
+        const frame = document.createElement("div");
+        frame.className = "song-card-frame w-full sm:w-[300px]";
+
+        frame.innerHTML = `
+          <div class="song-card-inner">
+            <img
+              src="${song.cover}"
+              alt="${song.title} - ${song.artist}"
+              class="song-cover"
+              onerror="this.src='https://placehold.co/160x160/27272a/f4f4f5?text=Song'"
+            />
+            <div class="flex-1 min-w-0 text-left">
+              <div class="text-white font-semibold text-sm sm:text-base truncate">${song.title}</div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-zinc-700/80 text-zinc-200 leading-none">Preview</span>
+                <span class="text-zinc-300 text-xs truncate">${song.artist}</span>
+              </div>
+              <a
+                href="${song.spotifyUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 mt-2.5 text-xs text-zinc-200 hover:text-white transition"
+              >
+                <span class="w-4 h-4 rounded-full border border-zinc-400 flex items-center justify-center text-[11px] leading-none">+</span>
+                <span>Save on Spotify</span>
+              </a>
+            </div>
+            <div class="flex flex-col items-end justify-between self-stretch">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                <path d="M12 1.5C6.201 1.5 1.5 6.201 1.5 12S6.201 22.5 12 22.5 22.5 17.799 22.5 12 17.799 1.5 12 1.5zm4.812 15.146a.655.655 0 0 1-.901.218c-2.467-1.508-5.573-1.849-9.234-1.012a.656.656 0 1 1-.292-1.278c4.006-.916 7.438-.522 10.21 1.172.312.191.41.598.217.9zm1.285-2.858a.82.82 0 0 1-1.127.272c-2.824-1.736-7.129-2.238-10.47-1.224a.82.82 0 1 1-.476-1.569c3.816-1.158 8.558-.599 11.8 1.394.43.264.565.826.273 1.258zm.11-2.974C14.822 8.802 9.257 8.618 6.038 9.595a.983.983 0 1 1-.571-1.882c3.694-1.121 9.839-.904 13.725 1.402a.984.984 0 0 1-1.01 1.699z"/>
+              </svg>
+              <div class="flex items-center gap-2">
+                <span class="text-zinc-500 text-xs tracking-widest select-none">···</span>
+                <button
+                  type="button"
+                  onclick="toggleSongPreview(${idx}, this)"
+                  class="play-circle-btn"
+                  aria-label="Putar preview ${song.title}"
+                >
+                  <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor">
+                    <path d="M1.5 1.25L10.75 7L1.5 12.75V1.25Z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(frame);
+      });
+    }
+
+    function toggleSongPreview(idx, btnEl) {
+      const song = TOP_SONGS[idx];
+      if (!song) return;
+
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      if (activePlayingIdx === idx) {
+        activePlayingIdx = null;
+        btnEl.innerHTML = '<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1.5 1.25L10.75 7L1.5 12.75V1.25Z" /></svg>';
+        return;
+      }
+
+      document.querySelectorAll(".play-circle-btn").forEach((el) => {
+        el.innerHTML = '<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1.5 1.25L10.75 7L1.5 12.75V1.25Z" /></svg>';
+      });
+
+      activePlayingIdx = idx;
+      btnEl.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1.5" width="2.6" height="9" rx="0.6"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="0.6"/></svg>';
+
+      if (audioCtx) {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(song.freq, now);
+        osc.frequency.exponentialRampToValueAtTime(song.freq * 1.25, now + 0.35);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.15);
+      }
+    }
+
+    function scrollToSongsSection() {
+      songsSection.classList.remove("hidden");
+      finaleSection.classList.remove("hidden");
+      buildTopSongsCards();
+      songsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function clearLetterTimers() {
+      letterTimers.forEach(t => clearTimeout(t));
+      letterTimers = [];
+    }
+
+    function focusAndTypeLetter() {
+      if (isLetterTyping) return;
+
+      isLetterTyping = true;
+      clearLetterTimers();
+
+      letterSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.body.classList.add("scroll-locked");
+      letterCard.classList.add("is-focused");
+      keepScrollingHint.classList.remove("is-visible");
+
+      letterGreetingEl.textContent = "";
+      letterBodyEl.textContent = "";
+      letterSignoffEl.textContent = "";
+      letterSignoffEl.textContent = "";
+      letterGreetingEl.classList.add("letter-cursor");
+      letterGreetingEl.classList.remove("letter-done");
+      letterBodyEl.classList.remove("letter-cursor", "letter-done");
+      letterSignoffEl.classList.remove("letter-cursor", "letter-done");
+
+      let gIdx = 0;
+      function typeGreeting() {
+        if (gIdx < LETTER_GREETING.length) {
+          letterGreetingEl.textContent += LETTER_GREETING.charAt(gIdx);
+          gIdx++;
+          letterTimers.push(setTimeout(typeGreeting, 28 + Math.random() * 14));
+        } else {
+          letterGreetingEl.classList.remove("letter-cursor");
+          letterGreetingEl.classList.add("letter-done");
+          letterBodyEl.classList.add("letter-cursor");
+          letterTimers.push(setTimeout(typeBody, 190));
+        }
+      }
+
+      let bIdx = 0;
+      function typeBody() {
+        if (bIdx < LETTER_BODY.length) {
+          const ch = LETTER_BODY.charAt(bIdx);
+          letterBodyEl.textContent += ch;
+          bIdx++;
+          const extraPause = ch === "\n" ? 120 : (ch === "." || ch === "," || ch === "–" ? 48 : 0);
+          const pace = 22 + Math.random() * 14 + extraPause;
+          letterTimers.push(setTimeout(typeBody, pace));
+        } else {
+          letterBodyEl.classList.remove("letter-cursor");
+          letterBodyEl.classList.add("letter-done");
+          letterSignoffEl.classList.add("letter-cursor");
+          letterTimers.push(setTimeout(typeSignoff, 240));
+        }
+      }
+
+      let sIdx = 0;
+      function typeSignoff() {
+        if (sIdx < LETTER_SIGNOFF.length) {
+          const ch = LETTER_SIGNOFF.charAt(sIdx);
+          letterSignoffEl.textContent += ch;
+          sIdx++;
+          const extraPause = ch === "\n" ? 140 : (ch === "," ? 55 : 0);
+          const pace = 24 + Math.random() * 14 + extraPause;
+          letterTimers.push(setTimeout(typeSignoff, pace));
+        } else {
+          letterSignoffEl.classList.add("letter-done");
+          songsSection.classList.remove("hidden");
+          finaleSection.classList.remove("hidden");
+          buildTopSongsCards();
+          letterTimers.push(setTimeout(() => {
+            keepScrollingHint.classList.add("is-visible");
+            isLetterTyping = false;
+            letterTypedOnce = true;
+            document.body.classList.remove("scroll-locked");
+            letterCard.classList.remove("is-focused");
+          }, 500));
+        }
+      }
+
+      letterTimers.push(setTimeout(typeGreeting, 260));
+    }
+
+    const finaleSection = document.getElementById("finale-section");
+    const finaleMessageEl = document.getElementById("finale-message");
+    let isFinaleTyping = false;
+    let finaleTypedOnce = false;
+    let finaleTimer = null;
+
+    function startFinaleTyping() {
+      if (isFinaleTyping || finaleTypedOnce) return;
+      isFinaleTyping = true;
+      if (finaleTimer) clearTimeout(finaleTimer);
+
+      finaleMessageEl.textContent = "";
+      finaleMessageEl.classList.remove("letter-done");
+      finaleMessageEl.classList.add("finale-cursor");
+
+      let fIdx = 0;
+      // Kecepatan mengetik seolah 0.5x (2x lebih lambat / jeda 2x lebih panjang dari pengetikan normal)
+      function typeFinaleChar() {
+        if (fIdx < FINALE_TEXT.length) {
+          const ch = FINALE_TEXT.charAt(fIdx);
+          finaleMessageEl.textContent += ch;
+          fIdx++;
+          const commaPause = ch === "," ? 220 : (ch === "." ? 260 : 0);
+          const pace = (95 + Math.random() * 55) + commaPause;
+          finaleTimer = setTimeout(typeFinaleChar, pace);
+        } else {
+          isFinaleTyping = false;
+          finaleTypedOnce = true;
+          finaleTimer = setTimeout(() => {
+            finaleMessageEl.classList.remove("finale-cursor");
+            finaleMessageEl.classList.add("letter-done");
+          }, 900);
+        }
+      }
+
+      finaleTimer = setTimeout(typeFinaleChar, 450);
+    }
+
+    function handleScrollTrigger() {
+      if (!isUnlocked) return;
+
+      if (!isLetterTyping && !letterTypedOnce) {
+        const rect = letterSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.78 && rect.bottom > 100) {
+          focusAndTypeLetter();
+          return;
+        }
+      }
+
+      if (letterTypedOnce && !isFinaleTyping && !finaleTypedOnce) {
+        const fRect = finaleSection.getBoundingClientRect();
+        if (fRect.top < window.innerHeight * 0.82 && fRect.bottom > 80) {
+          startFinaleTyping();
+        }
+      }
+    }
+
+    window.addEventListener("scroll", handleScrollTrigger, { passive: true });
+    window.addEventListener("wheel", (e) => {
+      if (isLetterTyping) {
+        e.preventDefault();
+      } else {
+        handleScrollTrigger();
+      }
+    }, { passive: false });
+
+    /* =========================================================================
+       7. KEMBALI KE AWAL ("↑ Go to the start") & UPLOAD FOTO PRIBADI
+       ========================================================================= */
+    function resetToStart() {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (typingTimeout) clearTimeout(typingTimeout);
+      if (finaleTimer) clearTimeout(finaleTimer);
+      clearLetterTimers();
+
+      isLetterTyping = false;
+      letterTypedOnce = false;
+      isFinaleTyping = false;
+      finaleTypedOnce = false;
+      activePlayingIdx = null;
+      document.body.classList.add("scroll-locked");
+      letterSection.classList.add("hidden");
+      songsSection.classList.add("hidden");
+      finaleSection.classList.add("hidden");
+      finaleMessageEl.textContent = "";
+      finaleMessageEl.classList.remove("finale-cursor", "letter-done");
+      keepScrollingHint.classList.remove("is-visible");
+      letterCard.classList.remove("is-focused");
+
+      const scrollBtn = document.getElementById("scroll-indicator");
+      const gantiFotoBtn = document.getElementById("ganti-foto-btn");
+      const bottomRight = document.getElementById("bottom-right-controls");
+      scrollBtn.style.opacity = "0";
+      gantiFotoBtn.style.opacity = "0";
+      gantiFotoBtn.classList.add("pointer-events-none");
+      bottomRight.style.opacity = "0";
+      bottomRight.classList.add("pointer-events-none");
+
+      document.getElementById("love-message").textContent = "";
+      letterGreetingEl.textContent = "";
+      letterBodyEl.textContent = "";
+      letterSignoffEl.textContent = "";
+      letterGreetingEl.classList.remove("letter-cursor", "letter-done");
+      letterBodyEl.classList.remove("letter-cursor", "letter-done");
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      enteredPin = "";
+      isUnlocking = false;
+      isUnlocked = false;
+      updatePinDots();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      lockScreen.style.display = "flex";
+      requestAnimationFrame(() => {
+        lockScreen.style.opacity = "1";
+        lockScreen.style.pointerEvents = "auto";
+      });
+
+      setTimeout(() => {
+        revealStage.style.opacity = "0";
+        revealStage.classList.add("pointer-events-none");
+      }, 450);
+    }
+
+    function openPhotoModal() {
+      const modal = document.getElementById("photo-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById("photo-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const uploadedUrls = files.map(file => URL.createObjectURL(file));
+      activePhotos = uploadedUrls;
+      buildPolaroidCollage();
+      closePhotoModal();
+    }
+
+    function resetDefaultPhotos() {
+      activePhotos = [...DEFAULT_PHOTOS];
+      buildPolaroidCollage();
+      closePhotoModal();
+    }
+
+    window.addEventListener("resize", () => {
+      if (revealStage.style.opacity === "1") {
+        buildPolaroidCollage();
+      }
+    });
+  </script>
+</body>
+</html>
